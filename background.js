@@ -7,11 +7,13 @@ const WATCHED_HOSTS = [
   "linux.do",
 ];
 
+const DEBUG = true;
 const extensionApi = globalThis.browser || globalThis.chrome;
 
 const controller = discourseAutoDiscardController.createDiscardController({
   chromeApi: extensionApi,
   watchedHosts: WATCHED_HOSTS,
+  debug: DEBUG,
 });
 
 extensionApi.tabs.onCreated.addListener(controller.handleCreated);

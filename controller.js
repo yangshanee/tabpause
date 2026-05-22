@@ -15,6 +15,7 @@
     const checkDelayMs = options.checkDelayMs ?? DEFAULT_CHECK_DELAY_MS;
     const recentlyDiscardedTtlMs =
       options.recentlyDiscardedTtlMs ?? DEFAULT_RECENTLY_DISCARDED_TTL_MS;
+    const debug = options.debug === true;
     const recentlyDiscardedTabs = new Set();
 
     async function discardIfBackgroundWatched(tabId) {
@@ -30,6 +31,9 @@
       recentlyDiscardedTabs.add(tabId);
       try {
         await chromeApi.tabs.discard(tabId);
+        if (debug) {
+          console.info("TabWake discarded tab:", tabId, tab.url);
+        }
       } finally {
         setTimer(() => recentlyDiscardedTabs.delete(tabId), recentlyDiscardedTtlMs);
       }
