@@ -32,7 +32,7 @@
       try {
         await chromeApi.tabs.discard(tabId);
         if (debug) {
-          console.info("TabWake discarded tab:", tabId, tab.url);
+          console.info("TabPause discarded tab:", tabId, tab.url);
         }
       } finally {
         setTimer(() => recentlyDiscardedTabs.delete(tabId), recentlyDiscardedTtlMs);
@@ -43,7 +43,7 @@
     function scheduleDiscardCheck(tabId) {
       return setTimer(() => {
         discardIfBackgroundWatched(tabId).catch((error) => {
-          console.warn("TabWake failed:", error);
+          console.warn("TabPause failed:", error);
         });
       }, checkDelayMs);
     }

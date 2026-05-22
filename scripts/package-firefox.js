@@ -15,7 +15,7 @@ const manifest = JSON.parse(
 );
 const outputPath = path.join(
   outputDir,
-  `tabwake-${manifest.version}-firefox.zip`
+  `tabpause-${manifest.version}-firefox.zip`
 );
 
 fs.rmSync(outputDir, { recursive: true, force: true });
