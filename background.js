@@ -1,15 +1,19 @@
-importScripts("rules.js");
-importScripts("controller.js");
+if (typeof importScripts === "function") {
+  importScripts("rules.js");
+  importScripts("controller.js");
+}
 
 const WATCHED_HOSTS = [
   "linux.do",
 ];
 
+const extensionApi = globalThis.browser || globalThis.chrome;
+
 const controller = discourseAutoDiscardController.createDiscardController({
-  chromeApi: chrome,
+  chromeApi: extensionApi,
   watchedHosts: WATCHED_HOSTS,
 });
 
-chrome.tabs.onCreated.addListener(controller.handleCreated);
-chrome.tabs.onUpdated.addListener(controller.handleUpdated);
-chrome.webNavigation.onCommitted.addListener(controller.handleCommitted);
+extensionApi.tabs.onCreated.addListener(controller.handleCreated);
+extensionApi.tabs.onUpdated.addListener(controller.handleUpdated);
+extensionApi.webNavigation.onCommitted.addListener(controller.handleCommitted);

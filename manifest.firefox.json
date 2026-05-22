@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "TabWake",
+  "version": "0.1.0",
+  "description": "让 linux.do 后台打开的话题标签页在切换过去时再加载。",
+  "permissions": [
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://linux.do/*"
+  ],
+  "background": {
+    "scripts": [
+      "rules.js",
+      "controller.js",
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tabwake@example.com",
+      "strict_min_version": "109.0"
+    }
+  }
+}
