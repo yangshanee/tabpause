@@ -1,5 +1,22 @@
 # TabPause
 
+本项目是基于 https://github.com/lhish/tabwake 的一个小修订。
+一个给 [linux.do](https://linux.do/) 用户使用的 firefox 插件。
+
+起因：用firefox浏览L站，有些可能不被计数（低级的小烦恼）。
+另外希望签名一下，方便安装。有些插件临时安装可能重启就没了
+
+变化：
+1. 一些为firefox做的小修订
+2. 名字改为了tabpause，简单区分下。
+
+
+
+*********
+
+下面为原项目内容：
+
+
 一个给 [linux.do](https://linux.do/) 用户使用的 Chrome MV3 扩展。
 
 如果你习惯把 linux.do 话题页在后台标签页打开，这个扩展会在后台标签页完成主框架导航后，将匹配 `https://linux.do/*` 的非活动标签页 discard。标签页仍然保留在标签栏里，但页面会在你切换过去时再重新加载。
